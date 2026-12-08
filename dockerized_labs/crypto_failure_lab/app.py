@@ -2,27 +2,35 @@ from flask import Flask, render_template, request, make_response, redirect, url_
 import hashlib
 import datetime
 import base64
+from argon2 import PasswordHasher
+
+# SHA-256 helper (replaces any SHA-1 usage)
+def sha256_hash(data: str) -> str:
+    """Return SHA-256 hex digest of the given string."""
+    return hashlib.sha256(data.encode('utf-8')).hexdigest()
 
 app = Flask(__name__)
 app.secret_key = "crypto_failure_lab_secret_key"
 
-# Lab 1 user data with MD5 hashes
+# Lab 1 user data with Argon2id hashes (generated at import time)
+ph = PasswordHasher()
 LAB1_USERS = {
-    "user1": "e99a18c428cb38d5f260853678922e03",  # abc123
-    "admin": "21232f297a57a5a743894a0e4a801fc3",  # admin
-    "user2": "d8578edf8458ce06fbc5bb76a58c5ca4",  # qwerty
+    "user1": ph.hash("abc123"),
+    "admin": ph.hash("admin"),
+    "user2": ph.hash("qwerty"),
 }
 
-# Lab 2 user data with SHA1 hashes
+# Lab 2 user data with Argon2id hashes (generated at import time)
 LAB2_USERS = {
-    "user1": "40bd001563085fc35165329ea1ff5c5ecbdbbeef",  # 123
-    "admin": "d033e22ae348aeb5660fc2140aec35850c4da997",  # admin
-    "user2": "b1b3773a05c0ed0176787a4f1574ff0075f7521e",  # qwerty
+    "user1": ph.hash("123"),
+    "admin": ph.hash("admin"),
+    "user2": ph.hash("qwerty"),
 }
 
 
 def custom_hash(password):
-    return hashlib.sha1(password.encode()).hexdigest()
+    """Hash a password using Argon2id via PasswordHasher."""
+    return ph.hash(password)
 
 
 @app.route("/")
@@ -35,24 +43,28 @@ def lab1():
     if request.method == "POST":
         username = request.form.get("username")
         password = request.form.get("password")
-        password_hash = hashlib.md5(password.encode()).hexdigest()
-        if username in LAB1_USERS and LAB1_USERS[username] == password_hash:
-            return render_template("lab1.html", user=username, success=True)
-        else:
-            return render_template("lab1.html", success=False, failure=True)
+        stored_hash = LAB1_USERS.get(username)
+        if stored_hash:
+            try:
+                if ph.verify(stored_hash, password):
+                    return render_template("lab1.html", user=username, success=True)
+            except Exception:
+                pass
+        return render_template("lab1.html", success=False, failure=True)
     return render_template("lab1.html")
-
-
 @app.route("/lab2", methods=["GET", "POST"])
 def lab2():
     if request.method == "POST":
         username = request.form.get("username")
         password = request.form.get("password")
-        password_hash = custom_hash(password)
-        if username in LAB2_USERS and LAB2_USERS[username] == password_hash:
-            return render_template("lab2.html", user=username, success=True)
-        else:
-            return render_template("lab2.html", success=False, failure=True)
+        stored_hash = LAB2_USERS.get(username)
+        if stored_hash:
+            try:
+                if ph.verify(stored_hash, password):
+                    return render_template("lab2.html", user=username, success=True)
+            except Exception:
+                pass
+        return render_template("lab2.html", success=False, failure=True)
     return render_template("lab2.html")
 
 
