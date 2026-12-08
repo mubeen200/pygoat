@@ -2,27 +2,42 @@ from flask import Flask, render_template, request, make_response, redirect, url_
 import hashlib
 import datetime
 import base64
+from argon2.low_level import hash_secret, Type
 
 app = Flask(__name__)
 app.secret_key = "crypto_failure_lab_secret_key"
 
-# Lab 1 user data with MD5 hashes
+# Argon2id password hashing helper (using a static salt for deterministic demo purposes)
+def argon2_hash(password: str) -> str:
+    salt = b"static_salt_12345"
+    return hash_secret(
+        password.encode(),
+        salt,
+        time_cost=2,
+        memory_cost=102400,
+        parallelism=8,
+        hash_len=32,
+        type=Type.ID,
+    ).decode()
+
+# Lab 1 user data with Argon2id hashes (replaces insecure MD5 hashes)
 LAB1_USERS = {
-    "user1": "e99a18c428cb38d5f260853678922e03",  # abc123
-    "admin": "21232f297a57a5a743894a0e4a801fc3",  # admin
-    "user2": "d8578edf8458ce06fbc5bb76a58c5ca4",  # qwerty
+    "user1": argon2_hash("abc123"),
+    "admin": argon2_hash("admin"),
+    "user2": argon2_hash("qwerty"),
 }
 
-# Lab 2 user data with SHA1 hashes
+# Lab 2 user data with Argon2id hashes (replaces insecure SHA-256 hashes)
 LAB2_USERS = {
-    "user1": "40bd001563085fc35165329ea1ff5c5ecbdbbeef",  # 123
-    "admin": "d033e22ae348aeb5660fc2140aec35850c4da997",  # admin
-    "user2": "b1b3773a05c0ed0176787a4f1574ff0075f7521e",  # qwerty
+    "user1": argon2_hash("123"),
+    "admin": argon2_hash("admin"),
+    "user2": argon2_hash("qwerty"),
 }
 
 
 def custom_hash(password):
-    return hashlib.sha1(password.encode()).hexdigest()
+    # Updated to use SHA-256 instead of insecure SHA-1
+    return hashlib.sha256(password.encode()).hexdigest()
 
 
 @app.route("/")
@@ -30,12 +45,13 @@ def index():
     return render_template("index.html")
 
 
-@app.route("/lab1", methods=["GET", "POST"])
+@app.route("/lab1", methods=["GET", "POST"]) 
 def lab1():
     if request.method == "POST":
         username = request.form.get("username")
         password = request.form.get("password")
-        password_hash = hashlib.md5(password.encode()).hexdigest()
+        # Use Argon2id for password hashing
+        password_hash = argon2_hash(password)
         if username in LAB1_USERS and LAB1_USERS[username] == password_hash:
             return render_template("lab1.html", user=username, success=True)
         else:
@@ -43,7 +59,7 @@ def lab1():
     return render_template("lab1.html")
 
 
-@app.route("/lab2", methods=["GET", "POST"])
+@app.route("/lab2", methods=["GET", "POST"]) 
 def lab2():
     if request.method == "POST":
         username = request.form.get("username")
@@ -56,7 +72,7 @@ def lab2():
     return render_template("lab2.html")
 
 
-@app.route("/lab3", methods=["GET", "POST"])
+@app.route("/lab3", methods=["GET", "POST"]) 
 def lab3():
     if request.method == "GET":
         try:

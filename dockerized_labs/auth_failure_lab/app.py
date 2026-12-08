@@ -1,3 +1,4 @@
+import secrets
 from flask import Flask, render_template, request, make_response, redirect, url_for
 from flask_sqlalchemy import SQLAlchemy
 from datetime import datetime, timedelta
@@ -88,7 +89,6 @@ def init_db():
 def index():
     return render_template("index.html")
 
-
 # Lab 1: OTP Bypass Routes
 @app.route("/lab1", methods=["GET", "POST"])
 def lab1():
@@ -96,7 +96,7 @@ def lab1():
         email = request.form.get("email")
         if email:
             # Vulnerable: Short OTP, no rate limiting
-            otp = str(random.randint(100, 999))
+            otp = str(secrets.randbelow(900) + 100)
             if email == "admin@pygoat.com":
                 global stored_admin_otp
                 stored_admin_otp = otp
