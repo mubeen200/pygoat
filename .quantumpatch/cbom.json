@@ -1,0 +1,366 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:47aef5e4-a60f-4666-80b3-57c585a20a10",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-08T07:19:11Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "QuantumPatch",
+          "version": "1.0.0"
+        }
+      ]
+    },
+    "component": {
+      "type": "application",
+      "bom-ref": "repo",
+      "name": "mubeen200/pygoat",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/mubeen200/pygoat"
+        }
+      ]
+    },
+    "properties": [
+      {
+        "name": "quantumpatch:scan_id",
+        "value": "74c243cdd6d0"
+      },
+      {
+        "name": "quantumpatch:compliance_profile",
+        "value": "NIST_PQC"
+      },
+      {
+        "name": "quantumpatch:data_shelf_life_years",
+        "value": "10"
+      },
+      {
+        "name": "quantumpatch:readiness_before",
+        "value": "None"
+      },
+      {
+        "name": "quantumpatch:readiness_after",
+        "value": "None"
+      },
+      {
+        "name": "quantumpatch:quantum_vulnerable_assets",
+        "value": "3"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/md5",
+      "name": "MD5",
+      "description": "MD5 detected in 3 location(s); quantum threat: classical",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "generic",
+          "certificationLevel": [
+            "none"
+          ],
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "classicalSecurityLevel": 0,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.2.5"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "dockerized_labs/crypto_failure_lab/app.py",
+            "line": 38,
+            "additionalContext": "    if request.method == \"POST\":"
+          },
+          {
+            "location": "dockerized_labs/broken_auth_lab/app.py",
+            "line": 103,
+            "additionalContext": "    for username, user_data in users.items():"
+          },
+          {
+            "location": "dockerized_labs/crypto_failure_lab/app.py",
+            "line": 9,
+            "additionalContext": "app = Flask(__name__)"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "quantumpatch:quantum_vulnerable",
+          "value": "true"
+        },
+        {
+          "name": "quantumpatch:quantum_threat",
+          "value": "classical"
+        },
+        {
+          "name": "quantumpatch:fix_tier",
+          "value": "tier_1_auto"
+        },
+        {
+          "name": "quantumpatch:migration_wave",
+          "value": "1"
+        },
+        {
+          "name": "quantumpatch:max_risk_score",
+          "value": "59.8"
+        },
+        {
+          "name": "quantumpatch:recommended_target",
+          "value": "Argon2id or bcrypt"
+        },
+        {
+          "name": "quantumpatch:standard_ref",
+          "value": "NIST SP 800-131A"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/sha-1",
+      "name": "SHA-1",
+      "description": "SHA-1 detected in 2 location(s); quantum threat: classical",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "generic",
+          "certificationLevel": [
+            "none"
+          ],
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "classicalSecurityLevel": 63,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.14.3.2.26"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "dockerized_labs/crypto_failure_lab/app.py",
+            "line": 16,
+            "additionalContext": "    \"user2\": \"d8578edf8458ce06fbc5bb76a58c5ca4\",  # qwerty"
+          },
+          {
+            "location": "dockerized_labs/crypto_failure_lab/app.py",
+            "line": 25,
+            "additionalContext": ""
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "quantumpatch:quantum_vulnerable",
+          "value": "true"
+        },
+        {
+          "name": "quantumpatch:quantum_threat",
+          "value": "classical"
+        },
+        {
+          "name": "quantumpatch:fix_tier",
+          "value": "tier_1_auto"
+        },
+        {
+          "name": "quantumpatch:migration_wave",
+          "value": "1"
+        },
+        {
+          "name": "quantumpatch:max_risk_score",
+          "value": "39.6"
+        },
+        {
+          "name": "quantumpatch:recommended_target",
+          "value": "SHA-256"
+        },
+        {
+          "name": "quantumpatch:standard_ref",
+          "value": "NIST SP 800-131A"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/weak-prng",
+      "name": "Weak-PRNG",
+      "description": "Weak-PRNG detected in 1 location(s); quantum threat: classical",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "drbg",
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "generic",
+          "certificationLevel": [
+            "none"
+          ],
+          "cryptoFunctions": [
+            "generate"
+          ],
+          "classicalSecurityLevel": 0,
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "dockerized_labs/auth_failure_lab/app.py",
+            "line": 99,
+            "additionalContext": "        email = request.form.get(\"email\")"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "quantumpatch:quantum_vulnerable",
+          "value": "true"
+        },
+        {
+          "name": "quantumpatch:quantum_threat",
+          "value": "classical"
+        },
+        {
+          "name": "quantumpatch:fix_tier",
+          "value": "tier_1_auto"
+        },
+        {
+          "name": "quantumpatch:migration_wave",
+          "value": "1"
+        },
+        {
+          "name": "quantumpatch:max_risk_score",
+          "value": "17.4"
+        },
+        {
+          "name": "quantumpatch:recommended_target",
+          "value": "secrets (secrets.randbelow or cryptographically secure PRNG)"
+        },
+        {
+          "name": "quantumpatch:standard_ref",
+          "value": "NIST SP 800-131A"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/target/argon2id",
+      "name": "Argon2id",
+      "description": "Post-quantum migration target (Argon2id)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kdf",
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "generic",
+          "cryptoFunctions": [
+            "keyderive"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "quantumpatch:role",
+          "value": "migration-target"
+        },
+        {
+          "name": "quantumpatch:quantum_vulnerable",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/target/sha-256",
+      "name": "SHA-256",
+      "description": "Post-quantum migration target (SHA-256)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "generic",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 2,
+          "parameterSetIdentifier": "256"
+        },
+        "oid": "2.16.840.1.101.3.4.2.1"
+      },
+      "properties": [
+        {
+          "name": "quantumpatch:role",
+          "value": "migration-target"
+        },
+        {
+          "name": "quantumpatch:quantum_vulnerable",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/target/csprng",
+      "name": "CSPRNG (OS)",
+      "description": "Post-quantum migration target (CSPRNG (OS))",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "drbg",
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "generic",
+          "cryptoFunctions": [
+            "generate"
+          ],
+          "classicalSecurityLevel": 256,
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "quantumpatch:role",
+          "value": "migration-target"
+        },
+        {
+          "name": "quantumpatch:quantum_vulnerable",
+          "value": "false"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "crypto/algorithm/md5",
+      "dependsOn": [
+        "crypto/target/argon2id"
+      ]
+    },
+    {
+      "ref": "crypto/algorithm/sha-1",
+      "dependsOn": [
+        "crypto/target/sha-256"
+      ]
+    },
+    {
+      "ref": "crypto/algorithm/weak-prng",
+      "dependsOn": [
+        "crypto/target/csprng"
+      ]
+    }
+  ]
+}
