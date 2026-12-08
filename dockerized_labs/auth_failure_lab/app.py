@@ -1,3 +1,4 @@
+import secrets
 from flask import Flask, render_template, request, make_response, redirect, url_for
 from flask_sqlalchemy import SQLAlchemy
 from datetime import datetime, timedelta
@@ -95,8 +96,8 @@ def lab1():
     if request.method == "POST":
         email = request.form.get("email")
         if email:
-            # Vulnerable: Short OTP, no rate limiting
-            otp = str(random.randint(100, 999))
+            # Fixed: Use cryptographically secure PRNG for OTP generation
+            otp = str(secrets.randbelow(900) + 100)
             if email == "admin@pygoat.com":
                 global stored_admin_otp
                 stored_admin_otp = otp
